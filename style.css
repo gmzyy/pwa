@@ -1,0 +1,306 @@
+/* ===========================
+   GLOBAL — DARK PRO
+=========================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0d0f14; /* Negro profesional */
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #e5e5e5;
+  overflow-x: hidden;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #4d79ff;
+  border-radius: 10px;
+}
+
+/* ===========================
+   SPLASH — DARK
+=========================== */
+
+#splash {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #101520, #1b2233);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: fadeOut 1.4s ease forwards;
+  z-index: 9999;
+}
+
+#splash h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  text-shadow: 0 0 25px rgba(77,121,255,0.8);
+}
+
+#splash p {
+  opacity: 0.85;
+  margin-top: 10px;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* ===========================
+   TOP NAV
+=========================== */
+
+.topbar {
+  width: 100%;
+  background: #11141b;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 500;
+}
+
+.logo-circle {
+  width: 42px;
+  height: 42px;
+  background: #4d79ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  font-size: 1.2rem;
+  box-shadow: 0 0 15px rgba(77,121,255,0.5);
+}
+
+/* ===========================
+   BOTTOM NAV — DARK
+=========================== */
+.bottombar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20,24,33,0.8);
+  backdrop-filter: blur(10px);
+  width: 85%;
+  padding: 10px 20px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 900;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.bottombar button {
+  background: none;
+  border: none;
+  color: #cfcfcf;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.bottombar button:hover {
+  color: #4d79ff;
+  transform: translateY(-3px);
+}
+
+/* ===========================
+   SIDEBAR — DARK MODE PRO
+=========================== */
+
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100vh;
+  background: #0f1117;
+  padding: 25px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 8px 0 35px rgba(0,0,0,0.5);
+  transition: 0.35s ease;
+  z-index: 999;
+}
+
+#sidebar.open {
+  left: 0;
+}
+
+#sidebar h3 {
+  color: #4d79ff;
+  font-size: 1.6rem;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+#sidebar ul {
+  list-style: none;
+}
+
+#sidebar ul li {
+  padding: 12px;
+  margin: 10px 0;
+  background: #161921;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.25s;
+  color: #dcdcdc;
+}
+
+#sidebar ul li i {
+  font-size: 1.3rem;
+  color: #6b8bff;
+}
+
+#sidebar ul li:hover {
+  background: #20242f;
+  transform: translateX(5px);
+}
+
+/* BOTÓN DEL MENÚ */
+#menuBtn {
+  position: fixed;
+  bottom: 35px;
+  left: 30px;
+  background: #4d79ff;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 17px;
+  font-size: 1.4rem;
+  box-shadow: 0 6px 20px rgba(77,121,255,0.4);
+  cursor: pointer;
+  color: white;
+  z-index: 1000;
+  transition: 0.25s;
+}
+
+#menuBtn:hover {
+  transform: scale(1.08);
+}
+
+/* ===========================
+   MAIN CONTAINER
+=========================== */
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* ===========================
+   CARD — GLASS DARK
+=========================== */
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 30px 0;
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.7);
+}
+
+/* ===========================
+   TEXTOS
+=========================== */
+
+h1, h2, h3 {
+  color: #cdd3ff;
+}
+
+p, li {
+  color: #d7d7d7;
+}
+
+/* ===========================
+   INPUTS DARK
+=========================== */
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #333a45;
+  background: #181c24;
+  font-size: 1rem;
+  color: #e5e5e5;
+  margin: 12px 0;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4d79ff;
+  box-shadow: 0 0 0 3px rgba(77,121,255,0.5);
+}
+
+/* ===========================
+   BUTTONS — NEON BLUE
+=========================== */
+
+button {
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #4d79ff, #6ea0ff);
+  box-shadow: 0 4px 15px rgba(77,121,255,0.6);
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(77,121,255,0.8);
+}
+
+button.ghost {
+  background: #2a2e38;
+  color: #ccc;
+  box-shadow: none;
+}
+
+button.ghost:hover {
+  background: #353b48;
+}
+
+/* ===========================
+   FOOTER — DARK
+=========================== */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  margin-top: 50px;
+  font-size: 0.9rem;
+}

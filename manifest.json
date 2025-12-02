@@ -1,0 +1,12 @@
+{
+  "name": "PWA Tema 8 — Estadística y Probabilidad",
+  "short_name": "Tema8",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#4d79ff",
+  "theme_color": "#4d79ff",
+  "icons": [
+    { "src": "/icons/icon192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

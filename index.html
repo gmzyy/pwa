@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PWA — Estadística y Probabilidad</title>
+
+<!-- ESTILOS -->
+<link rel="stylesheet" href="style.css" />
+
+<!-- MANIFEST -->
+<link rel="manifest" href="manifest.json" />
+
+<!-- ICONOS BOOTSTRAP -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<meta name="theme-color" content="#4d79ff">
+
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+    <h1>TEMA 8</h1>
+    <p>Estadística • Probabilidad • Datos</p>
+</div>
+
+<!-- NAV SUPERIOR -->
+<nav class="topbar">
+    <div class="logo-circle">8</div>
+    <h2>Tema 8</h2>
+</nav>
+
+<!-- NAV INFERIOR (SIN DASHBOARD) -->
+<nav class="bottombar">
+    <button onclick="scrollToSection('calc')"><i class="bi bi-calculator"></i></button>
+    <button onclick="scrollToSection('interpre')"><i class="bi bi-journal-text"></i></button>
+    <button onclick="scrollToSection('prob')"><i class="bi bi-dice-5"></i></button>
+</nav>
+
+<!-- SIDEBAR (SIN DASHBOARD) -->
+<aside id="sidebar">
+    <h3>Tema 8</h3>
+    <ul>
+        <li onclick="scrollToSection('calc')"><i class="bi bi-calculator"></i> Medidas de tendencia</li>
+        <li onclick="scrollToSection('interpre')"><i class="bi bi-journal-text"></i> Interpretación</li>
+        <li onclick="scrollToSection('prob')"><i class="bi bi-dice-5"></i> Probabilidad</li>
+        <li onclick="scrollToSection('casos')"><i class="bi bi-book"></i> Casos reales</li>
+        <li onclick="scrollToSection('decisiones')"><i class="bi bi-clipboard-check"></i> Decisiones con datos</li>
+        <li onclick="scrollToSection('api')"><i class="bi bi-cloud-download"></i> API externa</li>
+        <li onclick="scrollToSection('notif')"><i class="bi bi-bell"></i> Notificaciones</li>
+        <li onclick="scrollToSection('sensores')"><i class="bi bi-phone-vibrate"></i> Sensores</li>
+    </ul>
+</aside>
+
+<!-- BOTÓN MENU -->
+<button id="menuBtn" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="container" id="app">
+
+<header class="hero">
+  <h1>Manejo de la Información — Tema 8</h1>
+  <p class="lead">
+      Aprende a calcular medidas de tendencia central, interpretar datos,
+      resolver problemas de probabilidad y tomar decisiones informadas con base en evidencia.
+  </p>
+</header>
+
+<!-- CALCULADORA -->
+<section class="card" id="calc">
+  <h2><i class="bi bi-calculator"></i> Medidas de Tendencia Central</h2>
+  <p>Introduce una serie de datos para calcular la media, mediana y moda.</p>
+
+  <input id="inputDatos" type="text" placeholder="Ejemplo: 5, 8, 12, 4, 4">
+  <button onclick="calcular()">Calcular</button>
+
+  <div id="resultados"></div>
+
+  <h3>Explicación</h3>
+  <ul>
+      <li><b>Media:</b> promedio de los datos.</li>
+      <li><b>Mediana:</b> valor central del conjunto.</li>
+      <li><b>Moda:</b> número más frecuente.</li>
+  </ul>
+
+  <div class="example-box">
+      <h4>Ejercicio</h4>
+      <p>Datos: <b>12, 14, 9, 10, 10, 11, 40</b></p>
+      <p>¿Qué medida es afectada por el valor 40? → <b>La media.</b></p>
+  </div>
+</section>
+
+<!-- INTERPRETACION -->
+<section class="card" id="interpre">
+<h2><i class="bi bi-journal-text"></i> Interpretación Estadística</h2>
+
+<p id="preguntaDatos"></p>
+<input id="respuestaDatos" placeholder="Tu interpretación">
+<button onclick="checkDatos()">Comprobar</button>
+<button class="ghost" onclick="newDatos()">Nuevo ejercicio</button>
+<p id="outputDatos"></p>
+
+<h3>Explicación</h3>
+<p>
+La interpretación de datos permite comprender comportamientos, identificar anomalías 
+y generar conclusiones basadas en evidencia.
+</p>
+
+<div class="example-box">
+  <h4>Ejercicio</h4>
+  <p>Calificaciones: <b>70, 72, 75, 78, 100</b></p>
+  <p>El dato 100 incrementa la media sin representar al resto.</p>
+</div>
+</section>
+
+<!-- PROBABILIDAD -->
+<section class="card" id="prob">
+<h2><i class="bi bi-dice-5"></i> Probabilidad</h2>
+
+<p id="preguntaProb"></p>
+<input id="respuestaProb" placeholder="Probabilidad">
+<button onclick="checkProb()">Comprobar</button>
+<button class="ghost" onclick="newProb()">Nuevo ejercicio</button>
+<p id="outputProb"></p>
+
+<h3>Explicación</h3>
+<ul>
+  <li>La probabilidad toma valores entre 0 y 1.</li>
+  <li>0 indica imposibilidad, 1 certeza absoluta.</li>
+  <li>Fórmula: casos favorables / casos posibles.</li>
+</ul>
+
+<div class="example-box">
+  <h4>Ejercicio</h4>
+  <p>4 rojos, 6 azules → Probabilidad de rojo = 0.4</p>
+</div>
+</section>
+
+<!-- CASOS REALES -->
+<section class="card" id="casos">
+<h2><i class="bi bi-book"></i> Casos Reales</h2>
+
+<p><b>1. Ventas:</b> 120, 130, 122, 500, 128 → Valor atípico afecta media.</p>
+<p><b>2. Producción:</b> 15, 15, 17, 30, 16, 15 → 30 altera promedio general.</p>
+</section>
+
+<!-- DECISIONES -->
+<section class="card" id="decisiones">
+<h2><i class="bi bi-clipboard-check"></i> Decisiones con Datos</h2>
+
+<p>Defectos por día:</p>
+<ul>
+  <li>5</li>
+  <li>4</li>
+  <li>3</li>
+  <li><b>12</b> (fuera de rango)</li>
+  <li>3</li>
+</ul>
+
+<p>Conclusión: se debe investigar el jueves.</p>
+</section>
+
+<!-- API -->
+<section class="card" id="api">
+<h2><i class="bi bi-cloud-download"></i> API Externa</h2>
+<p>Dato remoto desde mathjs API</p>
+<button onclick="getRemote()">Obtener dato</button>
+<p id="remoteData"></p>
+</section>
+
+<!-- NOTIFICACIONES -->
+<section class="card" id="notif">
+<h2><i class="bi bi-bell"></i> Notificaciones</h2>
+<button onclick="enviarNotif()">Enviar notificación</button>
+<p>Autoriza las notificaciones cuando lo solicite el navegador.</p>
+</section>
+
+<!-- SENSORES -->
+<section class="card" id="sensores">
+<h2><i class="bi bi-phone-vibrate"></i> Sensores</h2>
+<button onclick="vibrar()">Vibración</button>
+</section>
+
+<footer>
+<strong>PWA Tema 8</strong> — Estadística y Probabilidad<br>
+<small>Proyecto académico</small>
+</footer>
+
+</div>
+
+<!-- JS -->
+<script src="sw-manager.js"></script>
+<script src="app.js"></script>
+
+<script>
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
